@@ -1,0 +1,80 @@
+body {
+    font-family: Arial, sans-serif !important;
+    margin: 40px auto !important;
+    padding: 20px !important;
+    display: block !important;
+    margin-top: 96px !important;
+    max-width: 100vw;
+    background: #ccc !important;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+    color: #333;
+}
+
+form {
+    margin-bottom: 20px;
+}
+
+input[type="text"], select {
+    padding: 10px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 14px;
+    background-color: #3478f6;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #245ccf;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+.alert.success {
+    color: green;
+    margin-bottom: 10px;
+}
+
+.alert.error {
+    color: red;
+    margin-bottom: 10px;
+}
+
+/* Sayfa bazlı özel stiller */
+#users-page h1 {
+    color: #2a7d2e;
+}
+
+#songs-page h1 {
+    color: #7d2a2a;
+}
+
+#dashboard-page h1 {
+    color: #2a4c7d;
+}

@@ -1,0 +1,21 @@
+Ritim Oyunu Projesi
+Çalıştırma:
+
+Veritabanı:
+Geliştirme sırasında kolaylık sağlaması için proje SQLite kullanacak şekilde ayarlı. İsterseniz .env dosyasını değiştirerek MySQL kullanabilirsiniz, ama direk çalışmasını istiyorsanız herhangi bir şey değiştirmeye gerek yok.
+
+Kurulum:
+
+```sh
+# Komutları çalıştırırken 'kodlar' klasörünün içinde olduğunuzdan emin olun.
+composer install
+php artisan migrate
+# Komut yeni bir veritabanı oluşturmak isteyip istemediğinizi soracak. 
+php artisan db:seed
+# Varsayılan olarak bir kaç kullanıcı, bir kaç şarkı ve rastgele skorlar ekler
+php artisan serve
+# Projeyi çalıştırır
+```
+
+Uyarı:
+YouTube API, bazı müzik videolarını HTTP ve localhost üzerinden oynanmasına izin vermiyor ("Video kullanılamıyor" hatası). "PROPER RHYTHM" ve "Bad Apple!!" şarkılarında bu hata alınmıyor, fakat diğer şarkılarda bu hata var. Tüm şarkıları çalabilmek için HTTPS ve localhost olmayan bir domain lazım. Ngrok (ngrok.com, ücretsiz) kullanırsanız, geçici bir HTTPS domain alarak test edebilir ve tüm şarkıları oynatabilirsiniz.

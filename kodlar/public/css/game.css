@@ -1,0 +1,263 @@
+@property --progress {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.circular-progress {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(#a0a var(--progress), #303 0deg);
+
+    transition: --progress 0.2s ease-out;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circular-progress-inner {
+    border-radius: 50%;
+    width: 70%;
+    height: 70%;
+    background: #505;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+div.canvas_container_container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+div.canvas_container {
+    perspective: 600px;
+    transform-style: preserve-3d;
+    position: absolute;
+    bottom: 0;
+    max-width: 1000px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+div.canvas_container > canvas.notes_canvas {
+    transform-origin: bottom;
+    transform: rotateX(50deg);
+    mask-image: linear-gradient(to bottom, #0000 0%, #0001 5%, #0005 10%, #000F 20%);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3/4;
+    transition: all 0.25s;
+    position: relative;
+}
+
+.buttons_container {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+}
+
+.button {
+    width: 2rem;
+    height: 2rem;
+    font-family: sans-serif;
+    background: #fff;
+    border-radius: 4px;
+    line-height: 2rem;
+    text-align: center;
+}
+
+canvas.notes_canvas.break {
+    transform: rotateX(120deg) !important;
+}
+
+canvas.notes_canvas.editing {
+    transform: rotateX(0) !important;
+    width: 80% !important;
+}
+
+.combo_container {
+    position: absolute;
+    bottom: 8px;
+    left: calc(50vw - 40px);
+}
+
+.info_panel {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player_container {
+    padding: 8px;
+    border-bottom-right-radius: 16px;
+    border-top-right-radius: 16px;
+    background: #909;
+}
+
+#ytplayer {
+    width: 316px;
+    height: auto;
+    border-radius: 24px;
+    aspect-ratio: 16/9;
+    background: #000;
+}
+
+.progress_bar {
+    margin-top: 8px;
+    height: 12px;
+    border-radius: 6px;
+    background: #0005;
+    display: flex;
+    align-items: center;
+}
+
+#progress {
+    --video-progress: 100%;
+    border-radius: 6px;
+    margin: 3px;
+    width: calc(var(--video-progress) - 4px);
+    background: hsl(300, 100%, 50%);
+    height: calc(100% - 6px);
+    box-sizing: border-box;
+}
+
+.song_info_container {
+    width: 316px;
+    padding: 8px;
+    background: #909;
+    font-family: sans-serif;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.album_art {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 15px;
+}
+
+.song_info {
+    width: calc(100% - 65px);
+    text-align: left;
+}
+
+.song_title {
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.song_artist {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.score_container {
+    padding: 16px;
+    width: 300px;
+    background: #909;
+    border-bottom-right-radius: 16px;
+    border-top-right-radius: 16px;
+}
+
+.info_panel > *:first-child {
+    border-bottom-right-radius: 16px;
+    border-top-right-radius: 32px;
+}
+
+@media screen and (max-width: 1500px) {
+    .info_panel {
+        top: 32px;
+        bottom: unset;
+    }
+
+    .info_panel > *:last-child {
+        border-top-right-radius: 16px;
+        border-bottom-right-radius: 32px;
+    }
+}
+
+.score_text {
+    font-size: 2rem;
+    color: #fff;
+    font-family: sans-serif;
+    font-weight: bold;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.score_label {
+    color: #ccc;
+    font-size: 1rem;
+}
+
+#score {
+    margin-left: 16px;
+}
+
+
+#player {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+.start_screen {
+    font-family: sans-serif;
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 50px;
+    background: #fff;
+    color: #000;
+    top: calc(50% - 25px);
+    text-align: center;
+}
+
+#noteCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('/images/background.png');
+}

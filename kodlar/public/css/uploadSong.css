@@ -1,0 +1,36 @@
+body {
+    display: flex;
+}
+
+input:not([type="file"]) {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+input[type="submit"] {
+    background: #2ca02c;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.form-title {
+    font-weight: bold;
+    text-align: left;
+    display: block;
+    margin-bottom: 4px;
+    margin-top: 12px;
+}
+
+.form-error {
+    text-align: left;
+    display: block;
+    margin-bottom: 4px;
+    margin-top: 4px;
+    color: red;
+}
